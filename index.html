@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn to pray</title>
+<meta name="claude:search" content="A study app for learning the Muslim prayer (salah) step by step. Pick a prayer to see each rak'ah and exactly where to sit and recite the tashahhud, then practise every phrase and short surah in Arabic with easy pronunciation, English meaning, device read-aloud and a practice mode that hides the words. Green and white with gold touches and a subtle geometric star pattern.">
+<meta name="theme-color" content="#0e5a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Learn to pray">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a140f);--ink:light-dark(#11241a,#e9f3ed);--mute:light-dark(#5a6e63,#9db3a7);--soft:light-dark(#f1f8f3,#122119);--card:light-dark(#fff,#0f1c15);--line:light-dark(#e2ede6,#21362a);--band:light-dark(#0e5a3a,#0c3a26);--green:light-dark(#0e5a3a,#5fc79a);--gold:#c9a227;--goldsoft:light-dark(#fbf5df,#2b2812);--shadow:0 1px 2px rgba(10,40,25,.05),0 10px 30px rgba(10,60,35,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ar{font-family:Amiri,"Geeza Pro","Noto Naskh Arabic",serif;direction:rtl;text-align:right}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--band);color:#fff;padding:calc(36px + env(safe-area-inset-top)) 0 28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.5'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+header .bis{font-size:30px;color:var(--gold);margin:0 0 6px;text-align:left}
+header h1{font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+header .sub{margin:12px 0 26px;color:#d3eadd;max-width:56ch;font-size:17px}
+nav{display:flex;gap:6px;overflow-x:auto;background:rgba(255,255,255,.1);padding:6px;border-radius:999px;width:fit-content;max-width:100%;scrollbar-width:none}
+nav a{flex:none;color:#e4f2ea;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:#fff;color:#0e5a3a}
+
+section.tab{display:none;padding:32px 0 80px}section.tab.on{display:block}
+h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:22px}
+.picker button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:14px 8px;min-height:76px;font-weight:800;font-size:18px;box-shadow:var(--shadow)}
+.picker button small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.picker button.on{border-color:var(--band);background:var(--band);color:#fff}
+.picker button.on small{color:#cfe8da}
+.map{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:var(--soft);border-radius:24px;padding:20px;margin-bottom:14px}
+.map .r{width:56px;height:56px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.map .s{background:var(--goldsoft);color:light-dark(#6b5310,#e9cf7a);border:1.5px solid var(--gold);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.map .end{background:var(--gold);color:#2a1f03}
+.note{color:var(--mute);font-size:15px;margin:0 0 24px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:24px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+.rk h3{margin:0;padding:16px 20px;font-size:19px;border-bottom:1px solid var(--line);color:var(--green)}
+.rk ol{margin:0;padding:8px 10px 10px;list-style:none}
+.rk li+li{border-top:1px solid var(--line)}
+.rk li button{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:14px 10px;border-radius:14px;min-height:52px}
+.rk li button:hover{background:var(--soft)}
+.pos{flex:none;width:92px;font-size:13px;font-weight:700;color:var(--mute);padding-top:3px}
+.rk li.key{border-top:0}
+.rk li.key button{background:var(--goldsoft);border:1.5px solid var(--gold);margin:6px 0}
+.badge{display:inline-block;background:var(--gold);color:#2a1f03;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+
+.bar{position:sticky;top:env(safe-area-inset-top);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px}
+.bar button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-size:14px;font-weight:700}
+.bar button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.bar button[data-stop]{border-color:transparent;background:var(--soft)}
+.tts{font-size:15px;color:var(--mute);margin:0 0 22px;background:var(--soft);border-radius:16px;padding:12px 16px}
+.prog{font-weight:800;margin:0 0 16px;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;margin-bottom:24px;overflow:hidden;scroll-margin-top:90px;box-shadow:var(--shadow)}
+.card.flash{box-shadow:0 0 0 3px var(--gold),var(--shadow)}
+.ch{display:flex;align-items:center;gap:10px 12px;padding:20px 22px 6px;flex-wrap:wrap}
+.ch h3{margin:0;font-size:22px;flex:1 1 200px;letter-spacing:-.01em}
+.ch .art{font-size:28px;color:var(--green)}
+.when{padding:4px 22px 0;margin:0 0 6px;font-size:15px;color:var(--mute)}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:14px;background:var(--band);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.done{background:var(--goldsoft);color:light-dark(#6b5310,#e9cf7a);border:1.5px solid var(--gold)}
+.lines{padding:6px 12px 14px}
+.ln{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 14px;padding:18px 10px;border-radius:18px}
+.ln+.ln{border-top:1px solid var(--line)}
+.ln.now{background:var(--soft);border-top-color:transparent}
+.ln .pl{grid-row:span 3;width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);color:var(--green);display:grid;place-items:center}
+.ln.now .pl{background:var(--band);color:#fff}
+.ln .pl svg{width:16px;height:16px;fill:currentColor}
+.ln .ar{font-size:clamp(28px,7vw,36px);line-height:2;margin:0}
+.ln .tr{margin:0;font-weight:700;font-size:18px}
+.ln .en{margin:0;color:var(--mute);font-size:16px}
+.ln .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--goldsoft);color:light-dark(#6b5310,#e9cf7a);font-size:12px;font-weight:800;margin-right:8px;vertical-align:2px}
+.hideAr .ln .ar,.hideTr .ln .tr,.hideEn .ln .en{display:none}
+.practice .ln .ar,.practice .ln .tr{filter:blur(8px);cursor:pointer;user-select:none}
+.practice .ln.show .ar,.practice .ln.show .tr{filter:none}
+.ext{display:inline-block;margin:0 22px 20px;font-size:15px;color:var(--green);font-weight:700}
+
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.lt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:6px 14px;align-items:start;box-shadow:var(--shadow)}
+.lt .ar{font-size:46px;line-height:1.2;grid-row:span 3;text-align:center;color:var(--green);background:var(--soft);border-radius:16px;padding:6px 0}
+.lt b{font-size:18px}.lt p{margin:0;font-size:15px}.lt i{color:var(--mute);font-size:14px;font-style:normal}
+.tips{background:var(--soft);border-radius:24px;padding:20px 24px;margin-bottom:22px}
+.tips h3{margin:0 0 8px}.tips ul{margin:0;padding-left:20px}.tips li{margin:6px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="bis ar" lang="ar">بِسْمِ اللَّهِ</p>
+    <h1>Learn to pray</h1>
+    <p class="sub">See where every part of salah goes, then learn the words: Arabic, how to say it, and what it means.</p>
+    <nav id="nav">
+      <a href="#guide" data-t="guide">Prayer guide</a>
+      <a href="#words" data-t="words">Prayer words</a>
+      <a href="#surahs" data-t="surahs">Surahs</a>
+      <a href="#sounds" data-t="sounds">Arabic sounds</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="tab" id="t-guide">
+  <div class="picker" id="picker"></div>
+  <div class="map" id="map"></div>
+  <p class="note" id="aloud"></p>
+  <div id="rakahs"></div>
+  <p class="note">This follows the common way most people are taught. Small details (hand position, which words in the first sitting) differ between schools, so if your mosque or teacher shows it differently, go with them. Counts shown are the fard (obligatory) rak'ahs.</p>
+</section>
+
+<section class="tab" id="t-words">
+  <div class="bar" id="bar1"></div>
+  <p class="tts" id="tts1"></p>
+  <div id="wordCards"></div>
+</section>
+<section class="tab" id="t-surahs">
+  <div class="bar" id="bar2"></div>
+  <p class="tts" id="tts2"></p>
+  <p class="prog" id="prog"></p>
+  <div id="surahCards"></div>
+</section>
+
+<section class="tab" id="t-sounds">
+  <div class="tips">
+    <h3>Reading the pronunciation lines</h3>
+    <ul>
+      <li><b>aa, ee, oo</b> are long vowels: hold them about twice as long as a normal vowel.</li>
+      <li><b>Doubled letters</b> (Allaah, rabbi, innaa) are pressed: lean on that letter for a beat.</li>
+      <li><b>'</b> marks the throat letter 'ayn (ع), explained below.</li>
+      <li><b>Hyphens</b> show words that run together when said: "Bismillaahir-rahmaanir-raheem" is said in one flow.</li>
+    </ul>
+  </div>
+  <div class="letters" id="letters"></div>
+</section>
+</main>
+
+<script>
+{
+const W = {
+ takbir:{t:"Takbir",a:"التَّكْبِير",w:"Raise your hands to start the prayer, then say it every time you move to a new position.",l:[["اللَّهُ أَكْبَرُ","Allaahu akbar","Allah is the Greatest."]]},
+ thana:{t:"Opening prayer (Thana)",a:"الثَّنَاء",w:"Standing, right after the first Takbir. Only in rak'ah 1, said quietly.",l:[
+  ["سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ","Subhaanaka Allaahumma wa bihamdika","Glory be to You, O Allah, and all praise is Yours."],
+  ["وَتَبَارَكَ اسْمُكَ","Wa tabaarakasmuka","Blessed is Your name."],
+  ["وَتَعَالَى جَدُّكَ","Wa ta'aalaa jadduka","High above all is Your majesty."],
+  ["وَلَا إِلَهَ غَيْرُكَ","Wa laa ilaaha ghayruk","There is no god but You."]]},
+ taawwudh:{t:"Seeking protection + Bismillah",a:"التَّعَوُّذ وَالْبَسْمَلَة",w:"Quietly, before Al-Fatiha. The A'oodhu line is said in rak'ah 1; Bismillah before Al-Fatiha in each rak'ah.",l:[
+  ["أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","A'oodhu billaahi minash-shaytaanir-rajeem","I seek Allah's protection from Satan, the outcast."],
+  ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","Bismillaahir-rahmaanir-raheem","In the name of Allah, the Most Merciful, the Most Kind."]]},
+ ruku:{t:"Bowing (Ruku)",a:"الرُّكُوع",w:"Bent over, hands on knees, back flat. Say it 3 times.",x:3,l:[["سُبْحَانَ رَبِّيَ الْعَظِيمِ","Subhaana rabbiyal-'azeem","Glory be to my Lord, the Most Great."]]},
+ rise:{t:"Rising from the bow",a:"الْقِيَام مِنَ الرُّكُوع",w:"Say the first line as you stand up straight, the second once you are standing.",l:[
+  ["سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ","Sami'allaahu liman hamidah","Allah hears whoever praises Him."],
+  ["رَبَّنَا وَلَكَ الْحَمْدُ","Rabbanaa wa lakal-hamd","Our Lord, all praise is Yours."]]},
+ sujood:{t:"Prostration (Sujood)",a:"السُّجُود",w:"Forehead, nose, palms, knees and toes on the ground. Say it 3 times. You do this twice in every rak'ah.",x:3,l:[["سُبْحَانَ رَبِّيَ الْأَعْلَى","Subhaana rabbiyal-a'laa","Glory be to my Lord, the Most High."]]},
+ between:{t:"Sitting between the two sujood",a:"الْجِلْسَة",w:"Sit up briefly between the first and second prostration.",l:[["رَبِّ اغْفِرْ لِي","Rabbighfir lee","My Lord, forgive me."]]},
+ tashahhud:{t:"Tashahhud (the shahada part)",a:"التَّشَهُّد",w:"Sitting, after the second sujood of rak'ah 2, and again in the last rak'ah. Many raise the right index finger at the 'Ashhadu' line.",l:[
+  ["التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ","At-tahiyyaatu lillaahi was-salawaatu wat-tayyibaat","All greetings, prayers and good things belong to Allah."],
+  ["السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ","As-salaamu 'alayka ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh","Peace be on you, O Prophet, and Allah's mercy and blessings."],
+  ["السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ","As-salaamu 'alaynaa wa 'alaa 'ibaadillaahis-saaliheen","Peace be on us and on Allah's righteous servants."],
+  ["أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","Ashhadu an laa ilaaha illallaah","I bear witness that there is no god but Allah."],
+  ["وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ","Wa ashhadu anna Muhammadan 'abduhoo wa rasooluh","And I bear witness that Muhammad is His servant and messenger."]]},
+ salawat:{t:"Prayer on the Prophet (Salawat)",a:"الصَّلَاة الْإِبْرَاهِيمِيَّة",w:"Final sitting only, straight after the Tashahhud.",l:[
+  ["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ","Allaahumma salli 'alaa Muhammadin wa 'alaa aali Muhammad","O Allah, send Your grace on Muhammad and the family of Muhammad,"],
+  ["كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ","Kamaa sallayta 'alaa Ibraaheema wa 'alaa aali Ibraaheem","as You sent Your grace on Ibrahim and the family of Ibrahim."],
+  ["إِنَّكَ حَمِيدٌ مَجِيدٌ","Innaka hameedun majeed","You are truly Praiseworthy, Glorious."],
+  ["اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ","Allaahumma baarik 'alaa Muhammadin wa 'alaa aali Muhammad","O Allah, bless Muhammad and the family of Muhammad,"],
+  ["كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ","Kamaa baarakta 'alaa Ibraaheema wa 'alaa aali Ibraaheem","as You blessed Ibrahim and the family of Ibrahim."],
+  ["إِنَّكَ حَمِيدٌ مَجِيدٌ","Innaka hameedun majeed","You are truly Praiseworthy, Glorious."]]},
+ salam:{t:"Ending the prayer (Salaam)",a:"التَّسْلِيم",w:"Turn your head to the right and say it, then to the left and say it again. Your prayer is complete.",l:[["السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ","As-salaamu 'alaykum wa rahmatullaah","Peace and Allah's mercy be on you."]]}
+};
+const S = {
+ fatiha:{n:1,t:"Al-Fatiha",a:"الْفَاتِحَة",w:"Recited in every rak'ah of every prayer. Say 'Aameen' (O Allah, accept) after it.",l:[
+  ["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","Bismillaahir-rahmaanir-raheem","In the name of Allah, the Most Merciful, the Most Kind."],
+  ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Al-hamdu lillaahi rabbil-'aalameen","All praise is for Allah, Lord of all the worlds,"],
+  ["الرَّحْمَنِ الرَّحِيمِ","Ar-rahmaanir-raheem","the Most Merciful, the Most Kind,"],
+  ["مَالِكِ يَوْمِ الدِّينِ","Maaliki yawmid-deen","Master of the Day of Judgement."],
+  ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyaaka na'budu wa iyyaaka nasta'een","You alone we worship, and You alone we ask for help."],
+  ["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Ihdinas-siraatal-mustaqeem","Guide us on the straight path,"],
+  ["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Siraatal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-daalleen","the path of those You have blessed, not of those who earned Your anger, nor of those who went astray."]]},
+ ikhlas:{n:112,t:"Al-Ikhlas",a:"الْإِخْلَاص",w:"Short surah to read after Al-Fatiha in rak'ah 1 or 2. Start with Bismillah.",l:[
+  ["قُلْ هُوَ اللَّهُ أَحَدٌ","Qul huwallaahu ahad","Say: He is Allah, the One."],
+  ["اللَّهُ الصَّمَدُ","Allaahus-samad","Allah, the Eternal, whom everything depends on."],
+  ["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yoolad","He has no child, and He was not born."],
+  ["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Wa lam yakun lahoo kufuwan ahad","And there is nothing equal to Him."]]},
+ kawthar:{n:108,t:"Al-Kawthar",a:"الْكَوْثَر",w:"The shortest surah: a good next one to learn. Start with Bismillah.",l:[
+  ["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Innaa a'taynaakal-kawthar","We have given you abundance (al-Kawthar)."],
+  ["فَصَلِّ لِرَبِّكَ وَانْحَرْ","Fasalli lirabbika wanhar","So pray to your Lord and offer sacrifice."],
+  ["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Inna shaani'aka huwal-abtar","It is the one who hates you who is cut off."]]},
+ asr:{n:103,t:"Al-Asr",a:"الْعَصْر",w:"Three verses. Start with Bismillah.",l:[
+  ["وَالْعَصْرِ","Wal-'asr","By time."],
+  ["إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ","Innal-insaana lafee khusr","Surely people are in loss,"],
+  ["إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","Illal-ladheena aamanoo wa 'amilus-saalihaati wa tawaasaw bil-haqqi wa tawaasaw bis-sabr","except those who believe, do good deeds, urge each other to the truth, and urge each other to patience."]]},
+ falaq:{n:113,t:"Al-Falaq",a:"الْفَلَق",w:"Five verses, often learned with An-Nas. Start with Bismillah.",l:[
+  ["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","Qul a'oodhu birabbil-falaq","Say: I seek protection with the Lord of the daybreak"],
+  ["مِنْ شَرِّ مَا خَلَقَ","Min sharri maa khalaq","from the harm of what He has created,"],
+  ["وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min sharri ghaasiqin idhaa waqab","from the harm of the night when its darkness settles,"],
+  ["وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","Wa min sharrin-naffaathaati fil-'uqad","from the harm of those who blow on knots,"],
+  ["وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min sharri haasidin idhaa hasad","and from the harm of an envious person when they envy."]]},
+ nas:{n:114,t:"An-Nas",a:"النَّاس",w:"The last surah of the Quran. Start with Bismillah.",l:[
+  ["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Qul a'oodhu birabbin-naas","Say: I seek protection with the Lord of humankind,"],
+  ["مَلِكِ النَّاسِ","Malikin-naas","the King of humankind,"],
+  ["إِلَهِ النَّاسِ","Ilaahin-naas","the God of humankind,"],
+  ["مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min sharril-waswaasil-khannaas","from the harm of the whisperer who slinks away,"],
+  ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhee yuwaswisu fee sudoorin-naas","who whispers into the hearts of humankind,"],
+  ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-naas","from among jinn and humankind."]]}
+};
+const ALL = {...W, ...S};
+const P = [["fajr","Fajr",2,"Fajr: Al-Fatiha and the surah are read aloud in both rak'ahs (when leading or praying alone, many read aloud; behind an imam you listen)."],["dhuhr","Dhuhr",4,"Dhuhr: everything is said quietly."],["asr","Asr",4,"Asr: everything is said quietly."],["maghrib","Maghrib",3,"Maghrib: Al-Fatiha and the surah are read aloud in rak'ahs 1 and 2, quietly in rak'ah 3."],["isha","Isha",4,"Isha: Al-Fatiha and the surah are read aloud in rak'ahs 1 and 2, quietly in 3 and 4."]];
+const LET = [["ع","'ayn","'","Squeeze from the middle of your throat, like the start of a gasp.","'alaykum, na'budu"],["ح","haa (heavy)","h","A strong breathy h from the throat, like fogging up a window.","al-hamdu, rahmaan"],["خ","khaa","kh","Like the ch in Scottish 'loch'.","khalaq, khannaas"],["غ","ghayn","gh","Like a French r, a soft gargle.","ghayril, ghaasiq"],["ق","qaaf","q","A k made deep at the back of the throat.","qul, mustaqeem"],["ص","saad (heavy)","s","A deep, full s with a rounded mouth.","siraat, as-samad"],["ض","daad (heavy)","d","A deep, full d, tongue pressed on the side.","ad-daalleen, maghdoobi"],["ط","taa (heavy)","t","A deep, full t.","shaytaan, tayyibaat"],["ظ","zaa (heavy)","z","A deep, full z (some say a heavy dh).","al-'azeem"],["ذ","dhaal","dh","Like th in 'this'.","alladheena, a'oodhu"],["ث","thaa","th","Like th in 'think'.","naffaathaat"],["ء","hamza","'","A tiny stop in the voice, like the break in 'uh-oh'.","shaani'aka"]];
+
+const $ = i => document.getElementById(i);
+let st = {prayer:"dhuhr", hideAr:false, hideTr:false, hideEn:false, practice:false, slow:false, rep:1, learned:["fatiha","ikhlas","thana"]};
+try{ const s = JSON.parse(localStorage.getItem("salah-v1")||"null"); if(s) st = {...st, ...s}; }catch(e){}
+const save = () => { try{ localStorage.setItem("salah-v1", JSON.stringify(st)); }catch(e){} };
+
+/* ---------- guide ---------- */
+function steps(n, total){
+  const s = [];
+  if(n===1){ s.push(["Stand","Face the qiblah and make your intention in your heart"],["Stand","Raise your hands: Allahu Akbar","takbir"],["Stand","Opening prayer (Thana)","thana"],["Stand","A'oodhu billah + Bismillah","taawwudh"]); }
+  else s.push(["Stand","Stand up saying Allahu Akbar, then Bismillah","taawwudh"]);
+  s.push(["Stand","Al-Fatiha, then 'Aameen'","fatiha"]);
+  if(n<=2) s.push(["Stand","A short surah, e.g. Al-Ikhlas","ikhlas"]);
+  s.push(["Bow","Allahu Akbar, bow: Subhaana rabbiyal-'azeem ×3","ruku"],["Stand","Rise: Sami'allaahu liman hamidah, Rabbanaa wa lakal-hamd","rise"],["Prostrate","Allahu Akbar, sujood: Subhaana rabbiyal-a'laa ×3","sujood"],["Sit","Allahu Akbar, sit up: Rabbighfir lee","between"],["Prostrate","Allahu Akbar, second sujood ×3","sujood"]);
+  if(n===total) s.push(["Sit","Final sitting: the Tashahhud","tashahhud",1],["Sit","Then the prayer on the Prophet","salawat",1],["Sit","Salaam to the right, then the left. Done","salam",1]);
+  else if(n===2) s.push(["Sit","First sitting: the Tashahhud only, then stand up with Allahu Akbar","tashahhud",1]);
+  return s;
+}
+function drawGuide(){
+  $("picker").innerHTML = P.map(p => `<button data-p="${p[0]}" class="${p[0]===st.prayer?'on':''}" aria-pressed="${p[0]===st.prayer}">${p[1]}<small>${p[2]} rak'ahs</small></button>`).join("");
+  const p = P.find(x => x[0]===st.prayer), total = p[2];
+  let m = "";
+  for(let i=1;i<=total;i++){
+    m += `<span class="r">${i}</span>`;
+    if(i===total) m += `<span class="s end">Sit: tashahhud + salawat + salaam</span>`;
+    else if(i===2) m += `<span class="s">Sit: tashahhud</span>`;
+  }
+  $("map").innerHTML = m;
+  $("aloud").textContent = p[3];
+  let h = "";
+  for(let i=1;i<=total;i++){
+    h += `<div class="rk"><h3>Rak'ah ${i}</h3><ol>` + steps(i,total).map(s => `<li class="${s[3]?'key':''}"><button ${s[2]?`data-go="${s[2]}"`:'disabled'}><span class="pos">${s[0]}</span><span>${s[1]}${s[3]?'<span class="badge">shahada here</span>':''}</span></button></li>`).join("") + `</ol></div>`;
+  }
+  $("rakahs").innerHTML = h;
+}
+
+/* ---------- cards ---------- */
+const play = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
+function card(id, c){
+  const done = st.learned.includes(id);
+  return `<article class="card" id="c-${id}"><div class="ch"><h3>${c.t}</h3><span class="ar art" lang="ar">${c.a}</span>
+   <button class="btn" data-all="${id}">Play all</button><button class="btn ${done?'done':'ghost'}" data-learn="${id}" aria-pressed="${done}">${done?'Learned':'Mark learned'}</button></div>
+   <p class="when">${c.w}${c.x?` Repeat ×${c.x}.`:''}</p>
+   <div class="lines">` + c.l.map((l,i) => `<div class="ln" data-c="${id}" data-i="${i}"><button class="pl" data-say="${id}|${i}" aria-label="Play line ${i+1}">${play}</button><p class="ar" lang="ar">${l[0]}</p><p class="tr">${c.n?`<span class="num">${i+1}</span>`:''}${l[1]}</p><p class="en">${l[2]}</p></div>`).join("") +
+   `</div>${c.n?`<a class="ext" href="https://quran.com/${c.n}" target="_blank" rel="noopener">Hear a real reciter on Quran.com</a>`:''}</article>`;
+}
+const toggles = [["hideAr","Arabic",1],["hideTr","Pronunciation",1],["hideEn","Meaning",1],["practice","Practice mode"],["slow","Slow"],["rep","Repeat ×3"],["echo","Repeat after me"],["stop","Stop"]];
+function drawBars(){
+  const h = toggles.map(t => { if(t[0]==="stop") return `<button data-stop="1">Stop</button>`; const on = t[0]==="rep" ? st.rep===3 : (t[2] ? !st[t[0]] : st[t[0]]); return `<button data-tg="${t[0]}" aria-pressed="${on}">${t[1]}</button>`; }).join("");
+  $("bar1").innerHTML = h; $("bar2").innerHTML = h;
+  for(const k of ["hideAr","hideTr","hideEn","practice"]) document.body.classList.toggle(k, !!st[k]);
+}
+function drawCards(){
+  $("wordCards").innerHTML = Object.entries(W).map(([k,c]) => card(k,c)).join("");
+  $("surahCards").innerHTML = Object.entries(S).map(([k,c]) => card(k,c)).join("");
+  const n = Object.keys(S).filter(k => st.learned.includes(k)).length;
+  $("prog").textContent = `${n} of ${Object.keys(S).length} surahs learned`;
+}
+$("letters").innerHTML = LET.map(l => `<div class="lt"><span class="ar" lang="ar">${l[0]}</span><b>${l[1]} <i>written ${l[2]}</i></b><p>${l[3]}</p><i>Heard in: ${l[4]}</i></div>`).join("");
+
+/* ---------- speech ---------- */
+const hasTTS = "speechSynthesis" in window;
+let voice = null, ct = null, run = 0;
+function pickVoice(){ if(!hasTTS) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /^ar/i.test(x.lang)) || null; ttsNote(); }
+function ttsNote(){
+  const t = ct ? "Tap ▶ to hear a line in Claude's voice. Turn on 'Repeat after me' and you get a pause after each line to say it yourself. For surahs, also check yourself against a real reciter."
+   : !hasTTS ? "Read-aloud isn't available here. Use the pronunciation lines, and the Quran.com links for surahs."
+   : voice ? "Tap ▶ to hear a line (your phone's voice). Turn on 'Repeat after me' for a pause after each line to say it yourself. Check surahs against a real reciter too."
+   : "Tap ▶ to hear a line. If you hear nothing or English, add an Arabic voice: on iPhone, Settings › Accessibility › Spoken Content › Voices › Arabic.";
+  $("tts1").textContent = t; $("tts2").textContent = t;
+}
+if(hasTTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } else ttsNote();
+window.claude?.use?.("tts").then(x => { if(x){ ct = x; ttsNote(); } }).catch(() => {});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function devSay(text){
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : "ar-SA"; if(voice) u.voice = voice;
+    u.rate = st.slow ? 0.55 : 0.85; u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+  });
+}
+function status(m){ for(const i of ["tts1","tts2"]){ const e = $(i); if(m) e.dataset.err = m; } if(m){ $("tts1").textContent = m; $("tts2").textContent = m; } }
+async function sayText(text){
+  if(ct){
+    try{ await ct.speak(text, {language:"ar", rate: st.slow ? 0.7 : 0.9}); return; }
+    catch(e){
+      const c = e && e.code;
+      if(c==="viewer_stopped") return;
+      if(c==="not_granted"){ ct = null; }
+      status("Claude's voice couldn't play (" + (c||"error") + "), so your phone's voice is being used. If you hear nothing, check your phone isn't on silent and that no call is using the audio.");
+    }
+  }
+  if(hasTTS) await devSay(text);
+  else status("No voice is available here. Use the pronunciation lines, and the Quran.com links for surahs.");
+}
+function mark(id,i){ document.querySelectorAll(".ln.now").forEach(e => e.classList.remove("now")); if(id!=null){ const e = document.querySelector(`.ln[data-c="${id}"][data-i="${i}"]`); if(e) e.classList.add("now"); } }
+function stopAll(){ run++; try{ ct && ct.stop(); }catch(e){} if(hasTTS) speechSynthesis.cancel(); mark(null); }
+async function say(id, idxs){
+  stopAll(); const me = run, c = ALL[id];
+  for(const i of idxs){
+    for(let r=0; r<st.rep; r++){
+      if(me!==run) return;
+      mark(id,i);
+      const t0 = Date.now();
+      await sayText(c.l[i][0]);
+      if(me!==run) return;
+      if(st.echo){ mark(null); await sleep(Math.max(1800, (Date.now()-t0)*1.4)); }
+    }
+  }
+  if(me===run) mark(null);
+}
+
+/* ---------- tabs + events ---------- */
+const tabs = ["guide","words","surahs","sounds"];
+function show(){
+  const t = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "guide";
+  tabs.forEach(x => { $("t-"+x).classList.toggle("on", x===t); });
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.t===t));
+}
+addEventListener("hashchange", show);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,.ln");
+  if(!b) return;
+  if(b.dataset.p){ st.prayer = b.dataset.p; save(); drawGuide(); return; }
+  if(b.dataset.go){
+    const id = b.dataset.go; location.hash = S[id] ? "surahs" : "words";
+    requestAnimationFrame(() => { const c = $("c-"+id); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1800); } });
+    return;
+  }
+  if(b.dataset.stop){ stopAll(); return; }
+  if(b.dataset.tg){ const k = b.dataset.tg; if(k==="rep") st.rep = st.rep===3 ? 1 : 3; else st[k] = !st[k]; save(); drawBars(); return; }
+  if(b.dataset.say){ const [id,i] = b.dataset.say.split("|"); say(id,[+i]); return; }
+  if(b.dataset.all){ const id = b.dataset.all; say(id, ALL[id].l.map((_,i) => i)); return; }
+  if(b.dataset.learn){ const id = b.dataset.learn; st.learned = st.learned.includes(id) ? st.learned.filter(x => x!==id) : [...st.learned, id]; save(); drawCards(); return; }
+  if(b.classList.contains("ln") && st.practice && (e.target.closest(".ar,.tr"))) b.classList.toggle("show");
+});
+drawGuide(); drawBars(); drawCards(); show();
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
