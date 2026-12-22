@@ -155,6 +155,7 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 <section class="tab" id="t-surahs">
   <div class="bar" id="bar2"></div>
   <p class="tts" id="tts2"></p>
+  <p class="tts" id="recnote">Surahs play in the voice of the reciter Mishary Rashid Alafasy, line by line.</p>
   <p class="prog" id="prog"></p>
   <div class="chips" id="schips"></div>
   <div id="surahCards"></div>
@@ -258,7 +259,7 @@ const S = {
   ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhee yuwaswisu fee sudoorin-naas","who whispers into the hearts of humankind,"],
   ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-naas","from among jinn and humankind."]]}
 };
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const G = {takbir:"stand",thana:"stand",taawwudh:"stand",ruku:"bow",rise:"bow",sujood:"prostrate",between:"prostrate",tashahhud:"sit",salawat:"sit",salam:"sit"};
 for(const k in G) W[k].g = G[k];
 const WG = [["all","All"],["stand","Standing"],["bow","Bowing"],["prostrate","Prostration"],["sit","Sitting"]];
@@ -382,6 +383,24 @@ function devSay(text){
   });
 }
 function status(m){ for(const i of ["tts1","tts2"]){ const e = $(i); if(m) e.dataset.err = m; } if(m){ $("tts1").textContent = m; $("tts2").textContent = m; } }
+const rec = new Audio(); rec.preload = "auto";
+const pad = n => String(n).padStart(3,"0");
+const srcs = (id,i) => S[id]
+  ? [`audio/s/${pad(S[id].n)}${pad(i+1)}.mp3`, `https://everyayah.com/data/Alafasy_128kbps/${pad(S[id].n)}${pad(i+1)}.mp3`]
+  : [`audio/w/${id}-${i}.mp3`];
+function playRec(url){
+  return new Promise(res => {
+    let done = false; const fin = ok => { if(!done){ done = true; rec.onended = rec.onerror = null; res(ok); } };
+    rec.onended = () => fin(true); rec.onerror = () => fin(false);
+    rec.src = url; rec.playbackRate = st.slow ? 0.75 : 1; try{ rec.preservesPitch = true; }catch(e){}
+    const p = rec.play(); if(p && p.catch) p.catch(() => fin(false));
+  });
+}
+async function sayLine(id, i){
+  const me = run;
+  for(const u of srcs(id,i)){ if(await playRec(u)) return; if(me!==run) return; }
+  await sayText(ALL[id].l[i][0]);
+}
 async function sayText(text){
   if(ct){
     try{ await ct.speak(text, {language:"ar", rate: st.slow ? 0.7 : 0.9}); return; }
@@ -396,7 +415,7 @@ async function sayText(text){
   else status("No voice is available here. Use the pronunciation lines, and the Quran.com links for surahs.");
 }
 function mark(id,i){ document.querySelectorAll(".ln.now").forEach(e => e.classList.remove("now")); if(id!=null){ const e = document.querySelector(`.ln[data-c="${id}"][data-i="${i}"]`); if(e) e.classList.add("now"); } }
-function stopAll(){ run++; try{ ct && ct.stop(); }catch(e){} if(hasTTS) speechSynthesis.cancel(); mark(null); }
+function stopAll(){ run++; try{ rec.pause(); rec.onended && rec.onended(); }catch(e){} try{ ct && ct.stop(); }catch(e){} if(hasTTS) speechSynthesis.cancel(); mark(null); }
 async function say(id, idxs){
   stopAll(); const me = run, c = ALL[id];
   for(const i of idxs){
@@ -404,7 +423,7 @@ async function say(id, idxs){
       if(me!==run) return;
       mark(id,i);
       const t0 = Date.now();
-      await sayText(c.l[i][0]);
+      await sayLine(id, i);
       if(me!==run) return;
       if(st.echo){ mark(null); await sleep(Math.max(1800, (Date.now()-t0)*1.4)); }
     }
