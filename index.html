@@ -256,7 +256,7 @@ function drawGuide(){
   $("aloud").textContent = p[3];
   let h = "";
   for(let i=1;i<=total;i++){
-    h += `<div class="rk"><h3>Rak'ah ${i}</h3><ol>` + steps(i,total).map(s => `<li class="${s[3]?'key':''}"><button ${s[2]?`data-go="${s[2]}"`:'disabled'}><span class="pos">${s[0]}</span><span>${s[1]}${s[3]?'<span class="badge">shahada here</span>':''}</span></button></li>`).join("") + `</ol></div>`;
+    h += `<div class="rk"><h3>Rak'ah ${i}</h3><ol>` + steps(i,total).map(s => `<li class="${s[3]?'key':''}"><button ${s[2]?`data-go="${s[2]}"`:'disabled'}><span class="pos">${s[0]}</span><span>${s[1]}${s[2]==='tashahhud'?'<span class="badge">shahada here</span>':''}</span></button></li>`).join("") + `</ol></div>`;
   }
   $("rakahs").innerHTML = h;
 }
