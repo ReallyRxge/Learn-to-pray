@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learn to pray</title>
-<meta name="claude:search" content="A study app for learning the Muslim prayer (salah) step by step. Pick a prayer to see each rak'ah and exactly where to sit and recite the tashahhud, then practise every phrase and short surah in Arabic with easy pronunciation, English meaning, device read-aloud and a practice mode that hides the words. Green and white with gold touches and a subtle geometric star pattern.">
+<meta name="claude:search" content="A study app for learning the Muslim prayer (salah) step by step. Pick a prayer to see each rak'ah and exactly where to sit and recite the tashahhud, then practise every phrase with flashcards and short surah in Arabic with easy pronunciation, English meaning, device read-aloud and a practice mode that hides the words. Green and white with gold touches and a subtle geometric star pattern.">
 <meta name="theme-color" content="#0e5a3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,15 +32,37 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--band);color:#fff;padding:calc(36px + env(safe-area-inset-top)) 0 28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.5'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E")}
-header .bis{font-size:30px;color:var(--gold);margin:0 0 6px;text-align:left}
-header h1{font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
-header .sub{margin:12px 0 26px;color:#d3eadd;max-width:56ch;font-size:17px}
-nav{display:flex;gap:6px;overflow-x:auto;background:rgba(255,255,255,.1);padding:6px;border-radius:999px;width:fit-content;max-width:100%;scrollbar-width:none}
-nav a{flex:none;color:#e4f2ea;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
-nav a.on{background:#fff;color:#0e5a3a}
-
-section.tab{display:none;padding:32px 0 80px}section.tab.on{display:block}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.5'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header .app{margin:0;font-size:14px;font-weight:700;color:#cfe8da;display:flex;gap:10px;align-items:baseline}
+header .bis{font-size:22px;color:var(--gold);margin:0}
+header h1{font-size:clamp(30px,7vw,42px);line-height:1.1;margin:2px 0 0;font-weight:800;letter-spacing:-.02em}
+header .sub{margin:10px auto 0;color:#d3eadd;font-size:16px}
+.ver{flex:none;font-size:13px;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;margin-bottom:6px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+@media(min-width:720px){.tabbar{left:50%;right:auto;width:600px;transform:translateX(-50%);bottom:14px;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:6px 8px}}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;min-height:54px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
+.tabbar svg{width:52px;height:30px;padding:4px 14px;border-radius:999px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background .2s}
+.tabbar a.on{color:var(--green)}.tabbar a.on svg{background:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.off{display:none}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.pk{display:block;width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:50px;margin:6px 0 18px}
+.lbl{font-weight:700;font-size:15px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:24px 20px;text-align:center;margin-bottom:18px}
+.fc .cnt{color:var(--mute);font-weight:700;font-size:14px;margin:0 0 10px}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 18px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--green)}
+.fc .mean{font-size:21px;font-weight:700;margin:0 0 18px;line-height:1.45}
+.fc .ans{min-height:130px;display:grid;place-content:center;gap:6px;border-radius:20px;background:var(--soft);padding:16px;margin-bottom:18px}
+.fc .ans .ar{text-align:center;font-size:clamp(28px,7vw,36px);line-height:1.9;margin:0}
+.fc .ans .tr{font-weight:700;font-size:18px;margin:0}
+.fc .hint{color:var(--mute);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.row+.row{margin-top:10px}
+.btn.big{min-height:52px;padding:12px 24px;font-size:16px}
+.btn:disabled{opacity:.4}
+section.tab{display:none;padding:28px 0 calc(120px + env(safe-area-inset-bottom))}section.tab.on{display:block}
 h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:22px}
 .picker button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:14px 8px;min-height:76px;font-weight:800;font-size:18px;box-shadow:var(--shadow)}
@@ -105,17 +127,14 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 <body>
 
 <header>
-  <div class="wrap">
-    <p class="bis ar" lang="ar">بِسْمِ اللَّهِ</p>
-    <h1>Learn to pray</h1>
-    <p class="sub">See where every part of salah goes, then learn the words: Arabic, how to say it, and what it means.</p>
-    <nav id="nav">
-      <a href="#guide" data-t="guide">Prayer guide</a>
-      <a href="#words" data-t="words">Prayer words</a>
-      <a href="#surahs" data-t="surahs">Surahs</a>
-      <a href="#sounds" data-t="sounds">Arabic sounds</a>
-    </nav>
+  <div class="wrap hd">
+    <div>
+      <p class="app"><span class="bis ar" lang="ar">بِسْمِ اللَّهِ</span>Learn to pray</p>
+      <h1 id="ttl">Prayer guide</h1>
+    </div>
+    <span class="ver" id="ver"></span>
   </div>
+  <p class="wrap sub" id="sub">Pick a prayer to see every step, and exactly where you sit for the tashahhud.</p>
 </header>
 
 <main class="wrap">
@@ -128,6 +147,7 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 </section>
 
 <section class="tab" id="t-words">
+  <div class="chips" id="wchips"></div>
   <div class="bar" id="bar1"></div>
   <p class="tts" id="tts1"></p>
   <div id="wordCards"></div>
@@ -136,7 +156,15 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
   <div class="bar" id="bar2"></div>
   <p class="tts" id="tts2"></p>
   <p class="prog" id="prog"></p>
+  <div class="chips" id="schips"></div>
   <div id="surahCards"></div>
+  <p class="empty" id="sempty" hidden>Nothing here yet.</p>
+</section>
+<section class="tab" id="t-practice">
+  <label class="lbl" for="pk">Choose what to practise</label>
+  <select id="pk" class="pk"></select>
+  <div class="fc" id="fc"></div>
+  <p class="note">Read the meaning, try to say the line from memory, then reveal it to check yourself and tap Hear it.</p>
 </section>
 
 <section class="tab" id="t-sounds">
@@ -150,8 +178,16 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
     </ul>
   </div>
   <div class="letters" id="letters"></div>
+  <p class="note" id="about" style="margin-top:28px;text-align:center"></p>
 </section>
 </main>
+<nav class="tabbar" id="nav" aria-label="Sections">
+  <a href="#guide" data-t="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Guide</a>
+  <a href="#words" data-t="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Words</a>
+  <a href="#surahs" data-t="surahs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 .5 2.5-2 5-2 8-.5v14c-3-1.5-5.5-1.5-8 .5-2.5-2-5-2-8-.5zM12 5.5v14"/></svg>Surahs</a>
+  <a href="#practice" data-t="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Practise</a>
+  <a href="#sounds" data-t="sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>Sounds</a>
+</nav>
 
 <script>
 {
@@ -222,12 +258,17 @@ const S = {
   ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhee yuwaswisu fee sudoorin-naas","who whispers into the hearts of humankind,"],
   ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-naas","from among jinn and humankind."]]}
 };
+const VERSION = "1.1.0";
+const G = {takbir:"stand",thana:"stand",taawwudh:"stand",ruku:"bow",rise:"bow",sujood:"prostrate",between:"prostrate",tashahhud:"sit",salawat:"sit",salam:"sit"};
+for(const k in G) W[k].g = G[k];
+const WG = [["all","All"],["stand","Standing"],["bow","Bowing"],["prostrate","Prostration"],["sit","Sitting"]];
+const SG = [["all","All"],["todo","To learn"],["learned","Learned"]];
 const ALL = {...W, ...S};
 const P = [["fajr","Fajr",2,"Fajr: Al-Fatiha and the surah are read aloud in both rak'ahs (when leading or praying alone, many read aloud; behind an imam you listen)."],["dhuhr","Dhuhr",4,"Dhuhr: everything is said quietly."],["asr","Asr",4,"Asr: everything is said quietly."],["maghrib","Maghrib",3,"Maghrib: Al-Fatiha and the surah are read aloud in rak'ahs 1 and 2, quietly in rak'ah 3."],["isha","Isha",4,"Isha: Al-Fatiha and the surah are read aloud in rak'ahs 1 and 2, quietly in 3 and 4."]];
 const LET = [["ع","'ayn","'","Squeeze from the middle of your throat, like the start of a gasp.","'alaykum, na'budu"],["ح","haa (heavy)","h","A strong breathy h from the throat, like fogging up a window.","al-hamdu, rahmaan"],["خ","khaa","kh","Like the ch in Scottish 'loch'.","khalaq, khannaas"],["غ","ghayn","gh","Like a French r, a soft gargle.","ghayril, ghaasiq"],["ق","qaaf","q","A k made deep at the back of the throat.","qul, mustaqeem"],["ص","saad (heavy)","s","A deep, full s with a rounded mouth.","siraat, as-samad"],["ض","daad (heavy)","d","A deep, full d, tongue pressed on the side.","ad-daalleen, maghdoobi"],["ط","taa (heavy)","t","A deep, full t.","shaytaan, tayyibaat"],["ظ","zaa (heavy)","z","A deep, full z (some say a heavy dh).","al-'azeem"],["ذ","dhaal","dh","Like th in 'this'.","alladheena, a'oodhu"],["ث","thaa","th","Like th in 'think'.","naffaathaat"],["ء","hamza","'","A tiny stop in the voice, like the break in 'uh-oh'.","shaani'aka"]];
 
 const $ = i => document.getElementById(i);
-let st = {prayer:"dhuhr", hideAr:false, hideTr:false, hideEn:false, practice:false, slow:false, rep:1, learned:["fatiha","ikhlas","thana"]};
+let st = {tab:"guide", wf:"all", sf:"all", pk:"tashahhud", prayer:"dhuhr", hideAr:false, hideTr:false, hideEn:false, practice:false, slow:false, rep:1, learned:["fatiha","ikhlas","thana"]};
 try{ const s = JSON.parse(localStorage.getItem("salah-v1")||"null"); if(s) st = {...st, ...s}; }catch(e){}
 const save = () => { try{ localStorage.setItem("salah-v1", JSON.stringify(st)); }catch(e){} };
 
@@ -266,7 +307,7 @@ const play = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
 function card(id, c){
   const done = st.learned.includes(id);
   return `<article class="card" id="c-${id}"><div class="ch"><h3>${c.t}</h3><span class="ar art" lang="ar">${c.a}</span>
-   <button class="btn" data-all="${id}">Play all</button><button class="btn ${done?'done':'ghost'}" data-learn="${id}" aria-pressed="${done}">${done?'Learned':'Mark learned'}</button></div>
+   <button class="btn" data-all="${id}">Play all</button><button class="btn ghost" data-prac="${id}">Practise</button><button class="btn ${done?'done':'ghost'}" data-learn="${id}" aria-pressed="${done}">${done?'Learned':'Mark learned'}</button></div>
    <p class="when">${c.w}${c.x?` Repeat ×${c.x}.`:''}</p>
    <div class="lines">` + c.l.map((l,i) => `<div class="ln" data-c="${id}" data-i="${i}"><button class="pl" data-say="${id}|${i}" aria-label="Play line ${i+1}">${play}</button><p class="ar" lang="ar">${l[0]}</p><p class="tr">${c.n?`<span class="num">${i+1}</span>`:''}${l[1]}</p><p class="en">${l[2]}</p></div>`).join("") +
    `</div>${c.n?`<a class="ext" href="https://quran.com/${c.n}" target="_blank" rel="noopener">Hear a real reciter on Quran.com</a>`:''}</article>`;
@@ -282,6 +323,39 @@ function drawCards(){
   $("surahCards").innerHTML = Object.entries(S).map(([k,c]) => card(k,c)).join("");
   const n = Object.keys(S).filter(k => st.learned.includes(k)).length;
   $("prog").textContent = `${n} of ${Object.keys(S).length} surahs learned`;
+  drawChips();
+}
+function drawChips(){
+  const ch = (list, cur, key) => list.map(g => `<button data-${key}="${g[0]}" class="${cur===g[0]?'on':''}" aria-pressed="${cur===g[0]}">${g[1]}</button>`).join("");
+  $("wchips").innerHTML = ch(WG, st.wf, "wf");
+  $("schips").innerHTML = ch(SG, st.sf, "sf");
+  for(const k in W) $("c-"+k).classList.toggle("off", st.wf!=="all" && W[k].g!==st.wf);
+  let vis = 0;
+  for(const k in S){ const l = st.learned.includes(k), off = (st.sf==="learned" && !l) || (st.sf==="todo" && l); $("c-"+k).classList.toggle("off", off); if(!off) vis++; }
+  $("sempty").hidden = vis>0;
+  $("sempty").textContent = st.sf==="todo" ? "You've learned them all. Well done." : "Nothing marked as learned yet.";
+}
+
+/* ---------- practise ---------- */
+let pr = {i:0, show:false, hint:false};
+function drawPk(){
+  const o = obj => Object.entries(obj).map(([k,c]) => `<option value="${k}">${c.t}</option>`).join("");
+  $("pk").innerHTML = `<optgroup label="Prayer words">${o(W)}</optgroup><optgroup label="Surahs">${o(S)}</optgroup>`;
+  if(!ALL[st.pk]) st.pk = "tashahhud";
+  $("pk").value = st.pk;
+}
+function drawFc(){
+  const c = ALL[st.pk], n = c.l.length; if(pr.i>=n) pr.i = 0;
+  const l = c.l[pr.i], last = pr.i===n-1, learned = st.learned.includes(st.pk);
+  const ans = pr.show ? `<p class="ar" lang="ar">${l[0]}</p><p class="tr">${l[1]}</p>`
+    : pr.hint ? `<p class="tr">${l[1].split(" ")[0]} …</p><p class="hint">First word</p>`
+    : `<p class="hint">Say it from memory, then reveal</p>`;
+  $("fc").innerHTML = `<p class="cnt">${c.t} · line ${pr.i+1} of ${n}</p>
+   <div class="dots">${c.l.map((_,j) => `<i class="${j<=pr.i?'on':''}"></i>`).join("")}</div>
+   <p class="mean">${l[2]}</p>
+   <div class="ans">${ans}</div>
+   <div class="row">${pr.show ? `<button class="btn big" data-pa="hear">▶ Hear it</button>` : `<button class="btn ghost big" data-pa="hint" ${pr.hint?'disabled':''}>Hint</button><button class="btn big" data-pa="reveal">Reveal</button>`}</div>
+   <div class="row"><button class="btn ghost" data-pa="prev" ${pr.i?'':'disabled'}>Previous</button>${last ? `<button class="btn ghost" data-pa="restart">Start again</button>${learned?'':`<button class="btn done" data-pa="learn">Mark learned</button>`}` : `<button class="btn" data-pa="next">Next line</button>`}</div>`;
 }
 $("letters").innerHTML = LET.map(l => `<div class="lt"><span class="ar" lang="ar">${l[0]}</span><b>${l[1]} <i>written ${l[2]}</i></b><p>${l[3]}</p><i>Heard in: ${l[4]}</i></div>`).join("");
 
@@ -339,11 +413,18 @@ async function say(id, idxs){
 }
 
 /* ---------- tabs + events ---------- */
-const tabs = ["guide","words","surahs","sounds"];
+const tabs = ["guide","words","surahs","practice","sounds"];
+const TT = {guide:"Prayer guide",words:"Prayer words",surahs:"Surahs",practice:"Practise",sounds:"Arabic sounds"};
+let pending = null, shown = null;
 function show(){
-  const t = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "guide";
+  const h = location.hash.slice(1), t = tabs.includes(h) ? h : (tabs.includes(st.tab) ? st.tab : "guide");
   tabs.forEach(x => { $("t-"+x).classList.toggle("on", x===t); });
-  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.t===t));
+  document.querySelectorAll("#nav a").forEach(a => { a.classList.toggle("on", a.dataset.t===t); if(a.dataset.t===t) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $("ttl").textContent = TT[t]; $("sub").hidden = t!=="guide";
+  if(t==="practice") drawFc();
+  if(pending){ const c = $("c-"+pending); pending = null; if(c) requestAnimationFrame(() => { c.scrollIntoView({block:"start"}); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1800); }); }
+  else if(shown!==null && shown!==t) scrollTo(0,0);
+  shown = t; st.tab = t; save();
 }
 addEventListener("hashchange", show);
 document.addEventListener("click", e => {
@@ -351,18 +432,35 @@ document.addEventListener("click", e => {
   if(!b) return;
   if(b.dataset.p){ st.prayer = b.dataset.p; save(); drawGuide(); return; }
   if(b.dataset.go){
-    const id = b.dataset.go; location.hash = S[id] ? "surahs" : "words";
-    requestAnimationFrame(() => { const c = $("c-"+id); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1800); } });
+    const id = b.dataset.go; if(S[id]) st.sf = "all"; else st.wf = "all"; drawChips();
+    pending = id; const tgt = S[id] ? "surahs" : "words";
+    if(location.hash.slice(1)===tgt) show(); else location.hash = tgt;
     return;
   }
   if(b.dataset.stop){ stopAll(); return; }
+  if(b.dataset.wf){ st.wf = b.dataset.wf; save(); drawChips(); return; }
+  if(b.dataset.sf){ st.sf = b.dataset.sf; save(); drawChips(); return; }
+  if(b.dataset.prac){ st.pk = b.dataset.prac; pr = {i:0,show:false,hint:false}; save(); drawPk(); location.hash = "practice"; return; }
+  if(b.dataset.pa){
+    const a = b.dataset.pa;
+    if(a==="hint") pr.hint = true;
+    else if(a==="reveal") pr.show = true;
+    else if(a==="hear"){ say(st.pk,[pr.i]); return; }
+    else if(a==="next" || a==="prev"){ pr = {i: pr.i + (a==="next"?1:-1), show:false, hint:false}; }
+    else if(a==="restart") pr = {i:0,show:false,hint:false};
+    else if(a==="learn"){ if(!st.learned.includes(st.pk)) st.learned = [...st.learned, st.pk]; save(); drawCards(); }
+    drawFc(); return;
+  }
   if(b.dataset.tg){ const k = b.dataset.tg; if(k==="rep") st.rep = st.rep===3 ? 1 : 3; else st[k] = !st[k]; save(); drawBars(); return; }
   if(b.dataset.say){ const [id,i] = b.dataset.say.split("|"); say(id,[+i]); return; }
   if(b.dataset.all){ const id = b.dataset.all; say(id, ALL[id].l.map((_,i) => i)); return; }
   if(b.dataset.learn){ const id = b.dataset.learn; st.learned = st.learned.includes(id) ? st.learned.filter(x => x!==id) : [...st.learned, id]; save(); drawCards(); return; }
   if(b.classList.contains("ln") && st.practice && (e.target.closest(".ar,.tr"))) b.classList.toggle("show");
 });
-drawGuide(); drawBars(); drawCards(); show();
+$("pk").addEventListener("change", e => { st.pk = e.target.value; pr = {i:0,show:false,hint:false}; save(); drawFc(); });
+$("ver").textContent = "v" + VERSION;
+$("about").textContent = "Learn to pray · version " + VERSION;
+drawGuide(); drawBars(); drawCards(); drawPk(); show();
 }
 </script>
 <script>
