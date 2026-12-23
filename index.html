@@ -505,7 +505,7 @@ const kaabaIcon = (x,y,sz) => `<g transform="translate(${x.toFixed(1)} ${y.toFix
   let t = "";
   for(let a=0;a<360;a+=5){ const m = a%30===0, [x1,y1] = QP(132,a), [x2,y2] = QP(m?118:125,a); t += `<line class="tk${m?' m':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
   for(let a=30;a<360;a+=30){ if(a%90){ const [x,y] = QP(144,a); t += `<text class="deg" x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})">${a}</text>`; } }
-  [["N",0],["E",90],["S",180],["W",270]].forEach(([l,a]) => { const [x,y] = QP(100,a); t += `<text class="cd${l==='N'?' n':''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${l}</text>`; const [bx,by] = QP(144,a); t += a===0 ? `<path d="M160 6l9 14h-18z" fill="#d23b2a"/>` : `<text class="deg" x="${bx.toFixed(1)}" y="${by.toFixed(1)}">${a}</text>`; });
+  [["N",0],["E",90],["S",180],["W",270]].forEach(([l,a]) => { const [x,y] = QP(100,a); t += `<text class="cd${l==='N'?' n':''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${l}</text>`; const [bx,by] = QP(144,a); t += a===0 ? "" : `<text class="deg" x="${bx.toFixed(1)}" y="${by.toFixed(1)}">${a}</text>`; });
   [["NE",45],["SE",135],["SW",225],["NW",315]].forEach(([l,a]) => { const [x,y] = QP(100,a); t += `<text class="ic" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${l}</text>`; });
   const star = `<g fill="var(--green)" opacity=".14"><rect x="130" y="130" width="60" height="60"/><rect x="130" y="130" width="60" height="60" transform="rotate(45 160 160)"/></g>`;
   $("dial").innerHTML = `<defs><radialGradient id="qface"><stop offset="0" stop-color="var(--card)"/><stop offset="1" stop-color="var(--soft)"/></radialGradient>
@@ -523,7 +523,7 @@ function drawFig(rel){
   $("fig").innerHTML = `<defs><marker id="qah2" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9a227"/></marker></defs>
     <circle class="rim" cx="60" cy="60" r="46"/>${ok}
     <ellipse class="body" cx="60" cy="64" rx="26" ry="11"/><path class="nose" d="M60 36l6 10h-12z"/><circle class="head" cx="60" cy="60" r="11"/>
-    ${rel==null ? "" : kaabaIcon(kx,ky,18)}`;
+    ${rel==null ? "" : kaabaIcon(kx,ky,20)}`;
 }
 function drawQ(){
   qraf = 0;
