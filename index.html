@@ -64,6 +64,22 @@ header .sub{margin:10px auto 0;color:#d3eadd;font-size:16px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.row+.row{margin-top:10px}
 .btn.big{min-height:52px;padding:12px 24px;font-size:16px}
 .btn:disabled{opacity:.4}
+.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}.tabbar svg{width:46px;padding:4px 11px}
+.qb{display:grid;justify-items:center;text-align:center;gap:6px;margin-bottom:22px}
+.dialwrap{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:8px 0 14px}
+.dialwrap svg{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:22px solid var(--ink);z-index:2;transition:border-color .2s}
+.dialwrap.on .pointer{border-top-color:var(--gold)}
+#rose{transform-origin:150px 150px}
+.dialwrap .ring{fill:var(--card);stroke:var(--line);stroke-width:2}
+.dialwrap.on .ring{stroke:var(--gold);stroke-width:6}
+.dialwrap .tk{stroke:var(--mute);stroke-width:2}.dialwrap .tk.m{stroke:var(--ink);stroke-width:3}
+.dialwrap .cd{fill:var(--ink);font:800 20px "Plus Jakarta Sans",sans-serif;text-anchor:middle;dominant-baseline:central}
+.dialwrap .cd.n{fill:#c0392b}
+.dialwrap .beam{stroke:var(--green);stroke-width:4;stroke-linecap:round}
+.qbig{font-size:24px;font-weight:800;margin:0;line-height:1.3}
+.qbig.on{color:var(--green)}
+.qsub{color:var(--mute);margin:0 0 12px;max-width:44ch}
 section.tab{display:none;padding:28px 0 calc(120px + env(safe-area-inset-bottom))}section.tab.on{display:block}
 h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:22px}
@@ -169,6 +185,23 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
   <p class="note">Read the meaning and try to say the line from memory. Tap Reveal to see it and hear it straight away, and Play again to hear it once more.</p>
 </section>
 
+<section class="tab" id="t-qibla">
+  <div class="qb">
+    <div class="dialwrap" id="dialwrap"><div class="pointer"></div><svg viewBox="0 0 300 300" id="dial" aria-label="Qibla compass"></svg></div>
+    <p class="qbig" id="qtxt">Find which way to face</p>
+    <p class="qsub" id="qsub">Tap the button and allow location and motion when your phone asks.</p>
+    <button class="btn big" id="qstart">Find the qibla</button>
+  </div>
+  <div class="tips">
+    <h3>Getting an accurate reading</h3>
+    <ul>
+      <li>Hold your phone flat, screen facing up, in front of you.</li>
+      <li>Keep it away from metal, magnets and speakers, which pull the compass off.</li>
+      <li>If the arrow wobbles or seems wrong, move your phone in a figure of eight a few times.</li>
+      <li>Turn your body until the arrow at the top lines up with the Kaaba and the ring turns gold.</li>
+    </ul>
+  </div>
+</section>
 <section class="tab" id="t-sounds">
   <div class="tips">
     <h3>Reading the pronunciation lines</h3>
@@ -188,6 +221,7 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
   <a href="#words" data-t="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Words</a>
   <a href="#surahs" data-t="surahs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 .5 2.5-2 5-2 8-.5v14c-3-1.5-5.5-1.5-8 .5-2.5-2-5-2-8-.5zM12 5.5v14"/></svg>Surahs</a>
   <a href="#practice" data-t="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Practise</a>
+  <a href="#qibla" data-t="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Qibla</a>
   <a href="#sounds" data-t="sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>Sounds</a>
 </nav>
 
@@ -260,7 +294,7 @@ const S = {
   ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhee yuwaswisu fee sudoorin-naas","who whispers into the hearts of humankind,"],
   ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-naas","from among jinn and humankind."]]}
 };
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 const G = {takbir:"stand",thana:"stand",taawwudh:"stand",ruku:"bow",rise:"bow",sujood:"prostrate",between:"prostrate",tashahhud:"sit",salawat:"sit",salam:"sit"};
 for(const k in G) W[k].g = G[k];
 const WG = [["all","All"],["stand","Standing"],["bow","Bowing"],["prostrate","Prostration"],["sit","Sitting"]];
@@ -277,7 +311,7 @@ const save = () => { try{ localStorage.setItem("salah-v1", JSON.stringify(st)); 
 /* ---------- guide ---------- */
 function steps(n, total){
   const s = [];
-  if(n===1){ s.push(["Stand","Face the qiblah and make your intention in your heart"],["Stand","Raise your hands: Allahu Akbar","takbir"],["Stand","Opening prayer (Thana)","thana"],["Stand","A'oodhu billah + Bismillah","taawwudh"]); }
+  if(n===1){ s.push(["Stand","Face the qibla and make your intention in your heart","@qibla"],["Stand","Raise your hands: Allahu Akbar","takbir"],["Stand","Opening prayer (Thana)","thana"],["Stand","A'oodhu billah + Bismillah","taawwudh"]); }
   else s.push(["Stand","Stand up saying Allahu Akbar, then Bismillah","taawwudh"]);
   s.push(["Stand","Al-Fatiha, then 'Aameen'","fatiha"]);
   if(n<=2) s.push(["Stand","A short surah, e.g. Al-Ikhlas","ikhlas"]);
@@ -299,7 +333,7 @@ function drawGuide(){
   $("aloud").textContent = p[3];
   let h = "";
   for(let i=1;i<=total;i++){
-    h += `<div class="rk"><h3>Rak'ah ${i}</h3><ol>` + steps(i,total).map(s => `<li class="${s[3]?'key':''}"><button ${s[2]?`data-go="${s[2]}"`:'disabled'}><span class="pos">${s[0]}</span><span>${s[1]}${s[2]==='tashahhud'?'<span class="badge">shahada here</span>':''}</span></button></li>`).join("") + `</ol></div>`;
+    h += `<div class="rk"><h3>Rak'ah ${i}</h3><ol>` + steps(i,total).map(s => `<li class="${s[3]?'key':''}"><button ${s[2]?(s[2][0]==='@'?`data-nav="${s[2].slice(1)}"`:`data-go="${s[2]}"`):'disabled'}><span class="pos">${s[0]}</span><span>${s[1]}${s[2]==='tashahhud'?'<span class="badge">shahada here</span>':''}</span></button></li>`).join("") + `</ol></div>`;
   }
   $("rakahs").innerHTML = h;
 }
@@ -441,9 +475,71 @@ async function say(id, idxs){
   if(me===run) mark(null);
 }
 
+/* ---------- qibla ---------- */
+const KAABA = [21.4225, 39.8262];
+function qiblaFrom(lat, lon){
+  const r = Math.PI/180, a = lat*r, b = KAABA[0]*r, d = (KAABA[1]-lon)*r;
+  return (Math.atan2(Math.sin(d), Math.cos(a)*Math.tan(b) - Math.sin(a)*Math.cos(d))/r + 360) % 360;
+}
+const dir8 = d => ["north","north-east","east","south-east","south","south-west","west","north-west"][Math.round(d/45)%8];
+let head = null, qb = (typeof st.qb === "number") ? st.qb : null, qraf = 0, listening = false;
+{
+  let t = "";
+  for(let a=0;a<360;a+=10){ const m = a%90===0, r1 = m ? 112 : 120; t += `<line class="tk${m?' m':''}" x1="150" y1="${150-r1}" x2="150" y2="${150-130}" transform="rotate(${a} 150 150)"/>`; }
+  const cd = [["N",0,"n"],["E",90,""],["S",180,""],["W",270,""]].map(([l,a,c]) => { const x = 150+92*Math.sin(a*Math.PI/180), y = 150-92*Math.cos(a*Math.PI/180); return `<text class="cd ${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${l}</text>`; }).join("");
+  $("dial").innerHTML = `<circle class="ring" cx="150" cy="150" r="140"/><g id="rose">${t}${cd}<g id="kaaba"><line class="beam" x1="150" y1="150" x2="150" y2="62"/><g transform="translate(150 34)"><rect x="-15" y="-15" width="30" height="30" rx="3" fill="#111"/><rect x="-15" y="-7" width="30" height="5" fill="#c9a227"/></g></g></g><circle cx="150" cy="150" r="6" fill="var(--green)"/>`;
+}
+function drawQ(){
+  qraf = 0;
+  const rose = document.getElementById("rose"), kb = document.getElementById("kaaba");
+  rose.setAttribute("transform", `rotate(${-(head||0)} 150 150)`);
+  kb.setAttribute("transform", `rotate(${qb||0} 150 150)`);
+  kb.style.display = qb==null ? "none" : "";
+  let on = false, txt;
+  if(qb==null) txt = "Find which way to face";
+  else if(head==null) txt = `Face ${Math.round(qb)}° from north, roughly ${dir8(qb)}`;
+  else {
+    const diff = ((qb - head + 540) % 360) - 180;
+    if(Math.abs(diff) <= 5){ on = true; txt = "You're facing the qibla"; }
+    else txt = `Turn ${diff>0?"right":"left"} ${Math.abs(Math.round(diff))}°`;
+  }
+  $("qtxt").textContent = txt; $("qtxt").classList.toggle("on", on); $("dialwrap").classList.toggle("on", on);
+}
+const qdraw = () => { if(!qraf) qraf = requestAnimationFrame(drawQ); };
+function onOri(e){
+  let h = null;
+  if(typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+  else if(e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;
+  if(h==null) return;
+  h = (h + ((screen.orientation && screen.orientation.angle) || 0) + 360) % 360;
+  head = head==null ? h : (head + (((h - head + 540) % 360) - 180) * 0.25 + 360) % 360;
+  qdraw();
+}
+function qsub(m){ $("qsub").textContent = m; }
+$("qstart").addEventListener("click", async () => {
+  try{
+    if(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+      const r = await DeviceOrientationEvent.requestPermission();
+      if(r !== "granted") qsub("Motion access was turned off, so the arrow can't follow your phone. You can still use the direction in degrees.");
+    }
+  }catch(e){}
+  if(!listening){ listening = true; addEventListener("deviceorientationabsolute", onOri); addEventListener("deviceorientation", onOri); }
+  setTimeout(() => { if(head==null && qb!=null) qsub("No compass reading on this device. Use the direction above with a compass, or open the Home Screen app on your phone."); }, 2500);
+  const useLondon = why => { if(qb==null){ qb = qiblaFrom(51.5074, -0.1278); } qsub(why + " Showing the direction from London."); drawQ(); };
+  if(!navigator.geolocation){ useLondon("Location isn't available here."); return; }
+  qsub("Finding your location…");
+  navigator.geolocation.getCurrentPosition(p => {
+    qb = qiblaFrom(p.coords.latitude, p.coords.longitude); st.qb = Math.round(qb*10)/10; save();
+    qsub(head==null ? "Hold your phone flat to start the compass." : "Turn until the ring goes gold.");
+    $("qstart").textContent = "Update location"; drawQ();
+  }, () => useLondon("Couldn't get your location."), {enableHighAccuracy:false, timeout:12000, maximumAge:3600000});
+});
+if(qb!=null){ $("qstart").textContent = "Start compass"; qsub("Tap Start compass to line yourself up."); }
+drawQ();
+
 /* ---------- tabs + events ---------- */
-const tabs = ["guide","words","surahs","practice","sounds"];
-const TT = {guide:"Prayer guide",words:"Prayer words",surahs:"Surahs",practice:"Practise",sounds:"Arabic sounds"};
+const tabs = ["guide","words","surahs","practice","qibla","sounds"];
+const TT = {guide:"Prayer guide",words:"Prayer words",surahs:"Surahs",practice:"Practise",qibla:"Qibla",sounds:"Arabic sounds"};
 let pending = null, shown = null;
 function show(){
   const h = location.hash.slice(1), t = tabs.includes(h) ? h : (tabs.includes(st.tab) ? st.tab : "guide");
@@ -467,6 +563,7 @@ document.addEventListener("click", e => {
     return;
   }
   if(b.dataset.stop){ stopAll(); return; }
+  if(b.dataset.nav){ location.hash = b.dataset.nav; return; }
   if(b.dataset.wf){ st.wf = b.dataset.wf; save(); drawChips(); return; }
   if(b.dataset.sf){ st.sf = b.dataset.sf; save(); drawChips(); return; }
   if(b.dataset.prac){ st.pk = b.dataset.prac; pr = {i:0,show:false,hint:false}; save(); drawPk(); location.hash = "practice"; return; }
