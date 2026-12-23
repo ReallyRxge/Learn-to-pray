@@ -155,8 +155,7 @@ h2.k{font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 <section class="tab" id="t-surahs">
   <div class="bar" id="bar2"></div>
   <p class="tts" id="tts2"></p>
-  <p class="tts" id="recnote">Surahs play in the voice of the reciter Mishary Rashid Alafasy, line by line.</p>
-  <p class="prog" id="prog"></p>
+    <p class="prog" id="prog"></p>
   <div class="chips" id="schips"></div>
   <div id="surahCards"></div>
   <p class="empty" id="sempty" hidden>Nothing here yet.</p>
@@ -365,10 +364,7 @@ const hasTTS = "speechSynthesis" in window;
 let voice = null, ct = null, run = 0;
 function pickVoice(){ if(!hasTTS) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /^ar/i.test(x.lang)) || null; ttsNote(); }
 function ttsNote(){
-  const t = ct ? "Tap ▶ to hear a line in Claude's voice. Turn on 'Repeat after me' and you get a pause after each line to say it yourself. For surahs, also check yourself against a real reciter."
-   : !hasTTS ? "Read-aloud isn't available here. Use the pronunciation lines, and the Quran.com links for surahs."
-   : voice ? "Tap ▶ to hear a line (your phone's voice). Turn on 'Repeat after me' for a pause after each line to say it yourself. Check surahs against a real reciter too."
-   : "Tap ▶ to hear a line. If you hear nothing or English, add an Arabic voice: on iPhone, Settings › Accessibility › Spoken Content › Voices › Arabic.";
+  const t = "Tap ▶ to hear a line. Every line is a proper recording: prayer words in a natural Arabic voice, surahs recited by Mishary Rashid Alafasy. Turn on 'Repeat after me' for a pause after each line to say it back.";
   $("tts1").textContent = t; $("tts2").textContent = t;
 }
 if(hasTTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } else ttsNote();
