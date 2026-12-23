@@ -1,6 +1,6 @@
 // Keeps the app working offline. Pages load from the network when online,
 // so updates arrive straight away; the saved copy is used when there is no signal.
-const CACHE = 'learn-to-pray-v1.3.1';
+const CACHE = 'learn-to-pray-v1.4.0';
 const AUDIO = 'learn-to-pray-audio-1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png',
   './fonts/amiri-arabic-400-normal.woff2', './fonts/amiri-arabic-700-normal.woff2',
